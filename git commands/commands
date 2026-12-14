@@ -1,0 +1,278 @@
+Complete frequently used commands (Git + Terminal)
+# ==========================================
+# 1. TERMINAL COMMANDS
+# ==========================================
+
+pwd                       # Show current directory
+ls                        # List files and folders
+ls -a                     # Show hidden files (Git Bash)
+ls -Force                 # Show hidden files (PowerShell)
+cd foldername             # Enter a folder
+cd ..                     # Go back one folder
+cd ~                      # Go to home directory
+mkdir foldername          # Create a folder
+touch file.py             # Create a file (Git Bash)
+clear                     # Clear terminal (Git Bash)
+cls                       # Clear terminal (PowerShell)
+
+
+# ==========================================
+# 2. GIT BASIC COMMANDS
+# ==========================================
+
+git --version             # Check Git version
+git init                  # Initialize a Git repository
+git clone URL             # Copy an existing repository
+git status                # Check repository status
+
+
+# ==========================================
+# 3. GIT ADD AND COMMIT
+# ==========================================
+
+git add .                 # Stage all changes
+git add file.py           # Stage a specific file
+git commit -m "message"   # Commit changes
+git log                   # Show commit history
+git log --oneline         # Show short commit history
+
+
+# ==========================================
+# 4. GITHUB COMMANDS
+# ==========================================
+
+git remote -v             # Check remote connection
+git remote add origin URL # Connect GitHub repository
+git push -u origin main   # First push and set upstream
+git push                  # Upload commits
+git pull                  # Download and integrate updates
+git fetch                 # Download remote updates
+
+
+# ==========================================
+# 5. BRANCH COMMANDS
+# ==========================================
+
+git branch                # Show branches
+git branch newbranch      # Create a branch
+git switch branchname     # Switch branch
+git switch -c newbranch   # Create and switch branch
+git merge branchname      # Merge branches
+
+
+# ==========================================
+# 6. UNDO AND OTHER USEFUL COMMANDS
+# ==========================================
+
+git restore file.py       # Discard unstaged changes
+git restore --staged file.py # Unstage a file
+git rm file.py            # Remove tracked file
+git stash                 # Temporarily save changes
+git stash pop             # Restore saved changes
+git diff                  # Show file changes
+
+
+# ==========================================
+# 7. GIT CONFIGURATION
+# ==========================================
+
+git config --global user.name "Your Name" # Set username
+git config --global user.email "you@example.com" # Set email
+git config --list         # Show Git configuration
+
+
+#### ############### $$$$$$$$$$$$$$$$$$ "ALL"
+
+
+
+# ==========================================
+# 1. BASIC TERMINAL COMMANDS
+# ==========================================
+
+pwd                  # Show current directory
+ls                   # List files and folders
+ls -a                # Show all files including hidden files (Git Bash)
+ls -Force             # Show all files including hidden files (PowerShell)
+cd foldername         # Enter a folder
+cd ..                 # Go back to previous folder
+cd ~                  # Go to home directory
+mkdir foldername      # Create a new folder
+touch file.py         # Create a new file (Git Bash)
+clear                 # Clear terminal screen
+
+
+# ==========================================
+# 2. GIT INSTALLATION AND CONFIGURATION
+# ==========================================
+
+git --version                          # Check Git version
+git config --global user.name "Name"   # Set your Git username
+git config --global user.email "email" # Set your Git email
+git config --list                      # Display Git configuration
+git config --global init.defaultBranch main # Set default branch name
+
+
+# ==========================================
+# 3. GIT REPOSITORY COMMANDS
+# ==========================================
+
+git init                  # Initialize a new Git repository
+git clone URL             # Copy an existing remote repository
+git status                # Check repository status
+git rev-parse --show-toplevel # Show repository root directory
+git ls-files              # List tracked files
+
+
+# ==========================================
+# 4. GIT ADD AND COMMIT COMMANDS
+# ==========================================
+
+git add file.py           # Add a specific file to staging
+git add .                 # Add all changes in current directory
+git add -A                # Stage all changes in repository
+git commit -m "message"   # Save staged changes as a commit
+git commit -am "message"  # Stage tracked changes and commit
+git log                   # Show complete commit history
+git log --oneline         # Show short commit history
+git show                  # Show latest commit details
+
+
+# ==========================================
+# 5. GIT FILE MANAGEMENT COMMANDS
+# ==========================================
+
+git rm file.py            # Remove a tracked file
+git mv old.py new.py      # Rename or move a tracked file
+git restore file.py       # Discard unstaged changes
+git restore --staged file.py # Remove file from staging
+git clean -n              # Preview untracked files to delete
+git clean -f              # Delete untracked files
+
+
+# ==========================================
+# 6. GIT BRANCH COMMANDS
+# ==========================================
+
+git branch                # Display local branches
+git branch newbranch      # Create a new branch
+git switch branchname     # Switch to another branch
+git switch -c newbranch   # Create and switch to new branch
+git branch -d branchname  # Delete a merged branch
+git branch -D branchname  # Force delete a branch
+git branch -a             # Display local and remote branches
+git merge branchname      # Merge another branch into current branch
+
+
+# ==========================================
+# 7. GITHUB CONNECTION COMMANDS
+# ==========================================
+
+git remote -v             # Display connected remote repositories
+git remote add origin URL # Connect local repository to GitHub
+git remote remove origin  # Remove remote connection
+git remote set-url origin URL # Change remote repository URL
+git push -u origin main   # Push main branch and set upstream
+git push                  # Upload local commits to remote
+git pull                  # Download and integrate remote changes
+git fetch                 # Download remote updates without merging
+git push origin branchname # Push a specific branch
+git clone URL             # Download GitHub repository
+
+
+# ==========================================
+# 8. GIT HISTORY AND COMPARISON COMMANDS
+# ==========================================
+
+git diff                  # Show unstaged changes
+git diff --staged         # Show staged changes
+git log --all             # Show commits from all branches
+git log --graph --oneline # Display graphical commit history
+git blame file.py         # Show who modified each line
+git reflog                # Show recent HEAD and reference movements
+
+
+# ==========================================
+# 9. GIT UNDO AND RESET COMMANDS
+# ==========================================
+
+git revert commit_id      # Undo a commit using a new commit
+git reset --soft HEAD~1   # Undo last commit but keep staged changes
+git reset --mixed HEAD~1  # Undo last commit and unstage changes
+git reset --hard HEAD~1   # Undo last commit and discard changes
+git commit --amend        # Modify the latest commit
+
+
+# ==========================================
+# 10. GIT STASH COMMANDS
+# ==========================================
+
+git stash                 # Temporarily save working changes
+git stash list            # Show all saved stashes
+git stash pop             # Restore and remove latest stash
+git stash apply           # Restore stash without removing it
+git stash drop            # Delete latest stash
+git stash clear           # Delete all saved stashes
+
+
+# ==========================================
+# 11. ADVANCED GIT COMMANDS
+# ==========================================
+
+git cherry-pick commit_id # Apply a particular commit
+git rebase branchname     # Reapply commits on another base
+git tag                   # Display tags
+git tag v1.0              # Create a tag
+git tag -d v1.0           # Delete a tag
+git bisect start          # Start finding a problematic commit
+git bisect good           # Mark a commit as good
+git bisect bad            # Mark a commit as bad
+git bisect reset          # Finish bisect and return to original state
+git archive               # Create an archive of repository files
+
+
+# ==========================================
+# 12. GIT REMOTE AND TRACKING COMMANDS
+# ==========================================
+
+git remote                # Display remote names
+git remote show origin    # Show remote repository details
+git branch -vv            # Show branch tracking information
+git push --all origin     # Push all local branches
+git push origin --tags    # Push all tags
+git fetch --all           # Fetch updates from all remotes
+git pull origin main      # Pull main branch from origin
+
+
+# ==========================================
+# 13. GIT IGNORE
+# ==========================================
+
+# Create a .gitignore file to specify files Git should ignore.
+
+# Example .gitignore contents:
+# __pycache__/
+# .env
+# .venv/
+# *.pyc
+# node_modules/
+
+
+# ==========================================
+# 14. GIT SUBMODULE COMMANDS
+# ==========================================
+
+git submodule add URL     # Add another repository as a submodule
+git submodule init        # Initialize submodules
+git submodule update      # Update submodule contents
+git submodule update --init --recursive # Initialize nested submodules
+
+
+# ==========================================
+# 15. GIT CONFIGURATION AND HELP COMMANDS
+# ==========================================
+
+git help                  # Display Git help
+git help commit           # Open help for commit command
+git config --global --edit # Edit global Git configuration
+git config --unset key    # Remove a configuration setting
+git version               # Display Git version
