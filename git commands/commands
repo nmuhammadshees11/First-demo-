@@ -54,27 +54,270 @@ git pull                  # Download and integrate updates
 git fetch                 # Download remote updates
 
 
-# ==========================================
-# 5. BRANCH COMMANDS
-# ==========================================
 
-git branch                # Show branches
-git branch newbranch      # Create a branch
-git switch branchname     # Switch branch
-git switch -c newbranch   # Create and switch branch
-git merge branchname      # Merge branches
 
 
 # ==========================================
-# 6. UNDO AND OTHER USEFUL COMMANDS
+# GIT BRANCH COMMANDS
 # ==========================================
 
-git restore file.py       # Discard unstaged changes
-git restore --staged file.py # Unstage a file
-git rm file.py            # Remove tracked file
-git stash                 # Temporarily save changes
-git stash pop             # Restore saved changes
-git diff                  # Show file changes
+git branch
+# Show all local branches
+
+git branch newbranch
+# Create a new branch
+
+git switch branchname
+# Switch to another branch
+
+git switch -c newbranch
+# Create a new branch and switch to it
+
+git merge branchname
+# Merge the specified branch into the current branch
+
+git branch -M newname
+# Rename the current branch (even if it already exists)
+
+git checkout branchname
+# Switch to another branch (older method)
+
+git checkout -b branchname
+# Create a new branch and switch to it (older method)
+
+git branch -d branchname
+# Delete a merged branch
+
+git branch -D branchname
+# Force delete a branch
+
+git branch -a
+# Show all local and remote-tracking branches
+
+git diff
+# Show changes that are not yet staged
+
+git fetch
+# Download remote changes without integrating them
+
+git pull
+# Download and integrate remote changes
+
+git pull origin main
+# Pull specifically from origin's main branch
+
+git pull --rebase
+# Pull and replay your local commits on top of remote changes
+
+- git push → Local computer to GitHub.
+- git pull → GitHub to local computer.
+- git fetch → Download updates without integrating them.
+
+
+PR – Pull Request
+PR stands for Pull Request.
+
+A Pull Request is a request to merge your code changes from one branch into another branch on GitHub.
+Example
+Suppose you are working on a company project.
+1. The company has a main branch.
+2. You create your own branch called feature.
+3. You write new code in feature.
+4. You upload your branch to GitHub.
+5. You create a Pull Request asking to merge feature into main.
+6. Your team reviews your code.
+7. If approved, your changes are merged into main.
+
+
+
+### ##############################
+
+#- restore → Discard or unstage file changes.
+- rm → Remove tracked files.
+- stash → Temporarily save changes.
+- diff → Compare changes.
+- reset → Move the current branch or unstage changes.
+
+
+
+# ==========================================
+# 1. GIT RESTORE COMMANDS
+# ==========================================
+
+git restore file.py
+# Discard unstaged changes in a file
+
+git restore .
+# Discard all unstaged changes in the current directory
+
+git restore --staged file.py
+# Unstage a specific file without deleting its changes
+
+git restore --staged .
+# Unstage all staged files
+
+
+# ==========================================
+# 2. GIT REMOVE COMMANDS
+# ==========================================
+
+git rm file.py
+# Remove a tracked file and stage its deletion
+
+git rm --cached file.py
+# Remove a file from Git tracking but keep it on your computer
+
+
+# ==========================================
+# 3. GIT STASH COMMANDS
+# ==========================================
+
+git stash
+# Temporarily save tracked working changes
+
+git stash list
+# Display all saved stashes
+
+git stash pop
+# Restore the latest stash and remove it from stash list
+
+git stash apply
+# Restore the latest stash without removing it
+
+git stash drop
+# Delete the latest stash
+
+git stash clear
+# Delete all saved stashes
+
+
+# ==========================================
+# 4. GIT DIFF COMMANDS
+# ==========================================
+
+git diff
+# Show unstaged changes
+
+git diff --staged
+# Show staged changes
+
+git diff HEAD
+# Show all changes compared with the latest commit
+
+git diff file.py
+# Show changes in a specific file
+
+git diff --stat
+# Show summary of changed files
+
+
+# ==========================================
+# 5. GIT RESET COMMANDS
+# ==========================================
+
+git reset
+# Unstage all staged changes (default mixed mode)
+
+git reset file.py
+# Unstage a specific file
+
+git reset HEAD~1
+# Undo the latest commit and keep changes unstaged
+
+git reset --soft HEAD~1
+# Undo the latest commit but keep changes staged
+
+git reset --mixed HEAD~1
+# Undo the latest commit and keep changes unstaged
+
+git reset --hard HEAD~1
+# Undo the latest commit and discard affected changes
+
+git reset commit_hash
+# Move current branch to a specific commit (default mixed mode)
+
+git reset --soft commit_hash
+# Move current branch to a specific commit and keep changes staged
+
+git reset --mixed commit_hash
+# Move current branch to a specific commit and keep changes unstaged
+
+git reset --hard commit_hash
+# Move current branch to a specific commit and discard later changes
+
+
+# ==========================================
+# 1. BASIC GIT LOG COMMANDS
+# ==========================================
+
+git log
+# Show complete commit history
+
+git log --oneline
+# Show commit history in one line per commit
+
+git log -n 5
+# Show the latest 5 commits
+
+git log -5
+# Show the latest 5 commits
+
+
+# ==========================================
+# 2. ADVANCED GIT LOG COMMANDS
+# ==========================================
+
+git log --all
+# Show commits from all branches
+
+git log --graph
+# Display commit history as a graph
+
+git log --graph --oneline
+# Show graphical commit history in compact format
+
+git log --decorate
+# Show branch and tag references
+
+git log --stat
+# Show files changed in each commit
+
+git log -p
+# Show detailed code changes in commits
+
+
+# ==========================================
+# 3. FILTER GIT LOG
+# ==========================================
+
+git log --author="Name"
+# Show commits by a particular author
+
+git log --since="1 week ago"
+# Show commits from the last week
+
+git log --until="2026-12-15"
+# Show commits up to a particular date
+
+git log -- file.py
+# Show commit history of a specific file
+
+git log --grep="message"
+# Search commit messages for a word
+
+
+# ==========================================
+# 4. COMMIT DETAILS
+# ==========================================
+
+git show commit_hash
+# Show details of a specific commit
+
+git show HEAD
+# Show details of the latest commit
+
+git show --stat HEAD
+# Show summary of files changed in latest commit
 
 
 # ==========================================
@@ -84,6 +327,26 @@ git diff                  # Show file changes
 git config --global user.name "Your Name" # Set username
 git config --global user.email "you@example.com" # Set email
 git config --list         # Show Git configuration
+
+##### fork #######
+Fork in GitHub
+Fork means creating your own copy of someone else's GitHub repository in your GitHub account.
+
+You can modify your copy without changing the original project.
+Example
+Suppose someone has created an AI project on GitHub.
+- Original owner: A
+- You: B
+
+
+### working
+How to Fork
+1. Open someone else's GitHub repository.
+2. Click the Fork button.
+3. Select your GitHub account.
+4. GitHub creates a copy in your account.
+5. Clone your fork to your computer.
+
 
 
 #### ############### $$$$$$$$$$$$$$$$$$ "ALL"
