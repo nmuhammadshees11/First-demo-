@@ -32,6 +32,11 @@ git status                # Check repository status
 
 git add .                 # Stage all changes
 git add file.py           # Stage a specific file
+git add <file_name>
+# Add a specific file to the staging area
+
+git add "folder_name/file_name"
+# Add a file from a specific folder
 git commit -m "message"   # Commit changes
 git log                   # Show commit history
 git log --oneline         # Show short commit history
